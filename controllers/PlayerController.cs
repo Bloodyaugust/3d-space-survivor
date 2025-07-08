@@ -3,6 +3,8 @@ using System;
 
 public partial class PlayerController : Node
 {
+	const float MAX_THROTTLE_DISTANCE = 5.0f;
+
 	[Export]
 	required public Ship Ship;
 
@@ -20,7 +22,25 @@ public partial class PlayerController : Node
 			{
 				Vector3 newMoveTargetBase = planeIntersection.Value;
 				Ship.MoveTarget = new Vector3(newMoveTargetBase.X, 0, newMoveTargetBase.Z);
-				GD.Print("Ship.MoveTarget: ", Ship.MoveTarget);
+
+				float shipDistanceToTarget = Ship.GlobalPosition.DistanceTo(Ship.MoveTarget);
+
+				if (shipDistanceToTarget < 2.0f)
+				{
+					Ship.SetBraking(true);
+				}
+				else
+				{
+					float newThrottle = Mathf.Lerp(0.0f, 1.0f, shipDistanceToTarget / MAX_THROTTLE_DISTANCE);
+
+					Ship.SetBraking(false);
+					Ship.SetThrottle(newThrottle);
+				}
+			}
+
+			if (Input.IsActionPressed("brake"))
+			{
+				Ship.SetBraking(true);
 			}
 		}
 	}
