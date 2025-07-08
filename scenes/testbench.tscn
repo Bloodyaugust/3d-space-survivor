@@ -1,8 +1,9 @@
-[gd_scene load_steps=14 format=3 uid="uid://bgljy5jmkainy"]
+[gd_scene load_steps=16 format=3 uid="uid://bgljy5jmkainy"]
 
 [ext_resource type="Script" uid="uid://g3kv55fjqmft" path="res://scenes/Testbench.cs" id="1_lon5h"]
 [ext_resource type="Environment" uid="uid://cigh0vc7ufgtj" path="res://resources/environment.tres" id="2_o7uty"]
 [ext_resource type="PackedScene" uid="uid://sbeerocsrg03" path="res://resources/models/craft_cargoA.glb" id="3_qwd1j"]
+[ext_resource type="Script" uid="uid://btmkh2k78dr2b" path="res://controllers/AIController.cs" id="3_uc87v"]
 [ext_resource type="PackedScene" uid="uid://cs6gd787dccar" path="res://resources/models/craft_cargoB.glb" id="4_5v3hh"]
 [ext_resource type="PackedScene" uid="uid://cmq7e4gb03h" path="res://resources/models/craft_miner.glb" id="5_vjek0"]
 [ext_resource type="PackedScene" uid="uid://be4fnehx575cs" path="res://resources/models/craft_racer.glb" id="6_0afx1"]
@@ -13,6 +14,7 @@
 [ext_resource type="Script" uid="uid://u5l6t3jw7s4g" path="res://actors/Ship.cs" id="11_5v3hh"]
 [ext_resource type="Resource" uid="uid://bvfwblx4knal5" path="res://data/ships/test.tres" id="11_vjek0"]
 [ext_resource type="Script" uid="uid://d2r6hr5guoufb" path="res://controllers/PlayerController.cs" id="13_0afx1"]
+[ext_resource type="Resource" uid="uid://b3pw3iwvtmcyg" path="res://data/ships/test-enemy.tres" id="13_36v6r"]
 
 [node name="Node3D" type="Node3D"]
 script = ExtResource("1_lon5h")
@@ -21,9 +23,6 @@ script = ExtResource("1_lon5h")
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 10, 0)
 projection = 1
 size = 20.0
-
-[node name="craft_cargoA2" parent="." instance=ExtResource("3_qwd1j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.07656, 0.74017, -4.22879)
 
 [node name="craft_cargoB2" parent="." instance=ExtResource("4_5v3hh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.99274, 0, -1.87437)
@@ -57,9 +56,19 @@ sky_mode = 1
 script = ExtResource("11_5v3hh")
 ShipData = ExtResource("11_vjek0")
 
-[node name="craft_speederC2" parent="Ship" instance=ExtResource("9_bqjwk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.01356, 0.525797, -1.81101)
-
-[node name="Node" type="Node" parent="." node_paths=PackedStringArray("Ship")]
+[node name="PlayerController" type="Node" parent="Ship"]
 script = ExtResource("13_0afx1")
-Ship = NodePath("../Ship")
+
+[node name="craft_speederC2" parent="Ship" instance=ExtResource("9_bqjwk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.014, 0, -1.811)
+
+[node name="Ship2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.44, 0, -2.351)
+script = ExtResource("11_5v3hh")
+ShipData = ExtResource("13_36v6r")
+
+[node name="craft_cargoA2" parent="Ship2" instance=ExtResource("3_qwd1j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.103, 0, -1.649)
+
+[node name="AIController" type="Node" parent="Ship2"]
+script = ExtResource("3_uc87v")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ShipData" load_steps=2 format=3 uid="uid://b3pw3iwvtmcyg"]
+
+[ext_resource type="Script" uid="uid://ekhh4klfun8k" path="res://data/ShipData.cs" id="1_svkte"]
+
+[resource]
+script = ExtResource("1_svkte")
+AngularThrust = 1.5
+Thrust = 100.0
+Weight = 1.0
+metadata/_custom_type_script = "uid://ekhh4klfun8k"

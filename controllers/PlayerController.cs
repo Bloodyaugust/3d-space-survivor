@@ -5,14 +5,13 @@ public partial class PlayerController : Node
 {
 	const float MAX_THROTTLE_DISTANCE = 5.0f;
 
-	[Export]
-	required public Ship Ship;
 
+	private Ship? _ship;
 	private Camera3D? _camera3D;
 
 	public override void _Process(double delta)
 	{
-		if (_camera3D != null)
+		if (_camera3D != null && _ship != null)
 		{
 			Vector2 mousePosition = GetViewport().GetMousePosition();
 			Plane plane = new Plane(Vector3.Up, 0);
@@ -21,26 +20,20 @@ public partial class PlayerController : Node
 			if (planeIntersection != null)
 			{
 				Vector3 newMoveTargetBase = planeIntersection.Value;
-				Ship.MoveTarget = new Vector3(newMoveTargetBase.X, 0, newMoveTargetBase.Z);
+				_ship.MoveTarget = new Vector3(newMoveTargetBase.X, 0, newMoveTargetBase.Z);
 
-				float shipDistanceToTarget = Ship.GlobalPosition.DistanceTo(Ship.MoveTarget);
+				float shipDistanceToTarget = _ship.GlobalPosition.DistanceTo(_ship.MoveTarget);
 
-				if (shipDistanceToTarget < 2.0f)
+				if (shipDistanceToTarget < 2.0f || Input.IsActionPressed("brake"))
 				{
-					Ship.SetBraking(true);
+					_ship.SetThrottle(0.0f);
 				}
 				else
 				{
 					float newThrottle = Mathf.Lerp(0.0f, 1.0f, shipDistanceToTarget / MAX_THROTTLE_DISTANCE);
 
-					Ship.SetBraking(false);
-					Ship.SetThrottle(newThrottle);
+					_ship.SetThrottle(newThrottle);
 				}
-			}
-
-			if (Input.IsActionPressed("brake"))
-			{
-				Ship.SetBraking(true);
 			}
 		}
 	}
@@ -48,5 +41,8 @@ public partial class PlayerController : Node
 	public override void _Ready()
 	{
 		_camera3D = GetViewport().GetCamera3D();
+		_ship = GetParent<Ship>();
+
+		_ship.AddToGroup("player");
 	}
 }
