@@ -1,0 +1,65 @@
+[gd_scene load_steps=14 format=3 uid="uid://bgljy5jmkainy"]
+
+[ext_resource type="Script" uid="uid://g3kv55fjqmft" path="res://scenes/Testbench.cs" id="1_lon5h"]
+[ext_resource type="Environment" uid="uid://cigh0vc7ufgtj" path="res://resources/environment.tres" id="2_o7uty"]
+[ext_resource type="PackedScene" uid="uid://sbeerocsrg03" path="res://resources/models/craft_cargoA.glb" id="3_qwd1j"]
+[ext_resource type="PackedScene" uid="uid://cs6gd787dccar" path="res://resources/models/craft_cargoB.glb" id="4_5v3hh"]
+[ext_resource type="PackedScene" uid="uid://cmq7e4gb03h" path="res://resources/models/craft_miner.glb" id="5_vjek0"]
+[ext_resource type="PackedScene" uid="uid://be4fnehx575cs" path="res://resources/models/craft_racer.glb" id="6_0afx1"]
+[ext_resource type="PackedScene" uid="uid://bdc4n6clph2pc" path="res://resources/models/craft_speederA.glb" id="7_uc87v"]
+[ext_resource type="PackedScene" uid="uid://c7sktc513dmpo" path="res://resources/models/craft_speederB.glb" id="8_36v6r"]
+[ext_resource type="PackedScene" uid="uid://b68smu0b1osif" path="res://resources/models/craft_speederC.glb" id="9_bqjwk"]
+[ext_resource type="PackedScene" uid="uid://2q3w5ibqomjq" path="res://resources/models/craft_speederD.glb" id="10_fvdtw"]
+[ext_resource type="Script" uid="uid://u5l6t3jw7s4g" path="res://actors/Ship.cs" id="11_5v3hh"]
+[ext_resource type="Resource" uid="uid://bvfwblx4knal5" path="res://data/ships/test.tres" id="11_vjek0"]
+[ext_resource type="Script" uid="uid://d2r6hr5guoufb" path="res://controllers/PlayerController.cs" id="13_0afx1"]
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_lon5h")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 10, 0)
+projection = 1
+size = 20.0
+
+[node name="craft_cargoA2" parent="." instance=ExtResource("3_qwd1j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.07656, 0.74017, -4.22879)
+
+[node name="craft_cargoB2" parent="." instance=ExtResource("4_5v3hh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.99274, 0, -1.87437)
+
+[node name="craft_miner2" parent="." instance=ExtResource("5_vjek0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.490999, 0, -1.96141)
+
+[node name="craft_racer2" parent="." instance=ExtResource("6_0afx1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.61055, -9.53674e-07, -1.66942)
+
+[node name="craft_speederA2" parent="." instance=ExtResource("7_uc87v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.13098, 0, -1.72191)
+
+[node name="craft_speederB2" parent="." instance=ExtResource("8_36v6r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.26739, 0, -4.62538)
+
+[node name="craft_speederD2" parent="." instance=ExtResource("10_fvdtw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.78492, -9.53674e-07, -4.7538)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_o7uty")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.544639, 0.829459, -0.123963, 0, 0.147809, 0.989016, 0.838671, -0.538657, 0.0805027, -1000, 1000, 0)
+light_energy = 2.292
+light_specular = 1.162
+directional_shadow_mode = 0
+sky_mode = 1
+
+[node name="Ship" type="Node3D" parent="."]
+script = ExtResource("11_5v3hh")
+ShipData = ExtResource("11_vjek0")
+
+[node name="craft_speederC2" parent="Ship" instance=ExtResource("9_bqjwk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.01356, 0.525797, -1.81101)
+
+[node name="Node" type="Node" parent="." node_paths=PackedStringArray("Ship")]
+script = ExtResource("13_0afx1")
+Ship = NodePath("../Ship")

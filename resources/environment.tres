@@ -1,0 +1,16 @@
+[gd_resource type="Environment" format=3 uid="uid://cigh0vc7ufgtj"]
+
+[resource]
+background_color = Color(0.605274, 0.605274, 0.605274, 1)
+ambient_light_source = 1
+reflected_light_source = 1
+glow_hdr_threshold = 0.2
+glow_hdr_scale = 2.79
+glow_hdr_luminance_cap = 108.32
+fog_mode = 1
+fog_density = 1.0
+fog_height_density = -0.3168
+volumetric_fog_density = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.4
+adjustment_saturation = 1.2
